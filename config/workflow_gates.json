@@ -1,0 +1,157 @@
+{
+  "schema_version": "v1",
+  "statuses": [
+    "QUEUED",
+    "IN_PROGRESS",
+    "GUARD_REVIEW",
+    "QA_REVIEW",
+    "WAITING_OWNER_APPROVAL",
+    "REVISION_NEEDED",
+    "BLOCKED",
+    "COMPLETED",
+    "REJECTED"
+  ],
+  "terminal_statuses": [
+    "COMPLETED",
+    "REJECTED"
+  ],
+  "transitions": {
+    "QUEUED": [
+      "IN_PROGRESS",
+      "BLOCKED"
+    ],
+    "IN_PROGRESS": [
+      "GUARD_REVIEW",
+      "BLOCKED"
+    ],
+    "GUARD_REVIEW": [
+      "QA_REVIEW",
+      "REVISION_NEEDED",
+      "BLOCKED",
+      "REJECTED"
+    ],
+    "QA_REVIEW": [
+      "WAITING_OWNER_APPROVAL",
+      "REVISION_NEEDED",
+      "BLOCKED",
+      "REJECTED"
+    ],
+    "WAITING_OWNER_APPROVAL": [
+      "COMPLETED",
+      "REVISION_NEEDED",
+      "BLOCKED",
+      "REJECTED"
+    ],
+    "REVISION_NEEDED": [
+      "QUEUED",
+      "IN_PROGRESS",
+      "BLOCKED",
+      "REJECTED"
+    ],
+    "BLOCKED": [
+      "QUEUED",
+      "IN_PROGRESS",
+      "GUARD_REVIEW",
+      "QA_REVIEW",
+      "WAITING_OWNER_APPROVAL",
+      "REVISION_NEEDED",
+      "REJECTED"
+    ],
+    "COMPLETED": [],
+    "REJECTED": []
+  },
+  "gates": {
+    "GUARD_REVIEW": {
+      "checks": [
+        "brief_and_scope_recorded",
+        "sources_and_uncertainty_recorded",
+        "platforms_supported"
+      ],
+      "on_failure": "REVISION_NEEDED"
+    },
+    "QA_REVIEW": {
+      "checks": [
+        "content_matches_brief",
+        "claims_are_verifiable_or_marked_uncertain",
+        "channel_adaptations_present",
+        "current_artifact_version_recorded"
+      ],
+      "on_failure": "REVISION_NEEDED"
+    },
+    "WAITING_OWNER_APPROVAL": {
+      "checks": [
+        "explicit_human_decision",
+        "approver_identity_recorded",
+        "approved_version_matches_current_version",
+        "approved_platforms_recorded",
+        "approval_timestamp_recorded"
+      ],
+      "on_failure": "BLOCKED",
+      "approval_outcomes": {
+        "approve": "COMPLETED",
+        "request_revision": "REVISION_NEEDED",
+        "reject": "REJECTED"
+      },
+      "publishing_allowed_before_approval": false
+    },
+    "COMPLETED": {
+      "checks": [
+        "approval_record_matches_current_version",
+        "completion_result_is_verified",
+        "archive_action_is_logged"
+      ],
+      "on_failure": "BLOCKED"
+    },
+    "REJECTED": {
+      "checks": [
+        "rejection_decision_is_recorded",
+        "archive_action_is_logged"
+      ],
+      "on_failure": "BLOCKED",
+      "reopen_requires_authorized_human": true
+    }
+  },
+  "approval_modes": {
+    "semi_auto": {
+      "automated_preapproval_steps": true,
+      "require_explicit_owner_approval": true
+    },
+    "strict": {
+      "automated_preapproval_steps": true,
+      "require_all_review_gates": true,
+      "require_explicit_owner_approval": true
+    },
+    "full_auto": {
+      "automated_preapproval_steps": true,
+      "may_bypass_owner_approval": false,
+      "require_explicit_owner_approval": true
+    }
+  },
+  "artifact_version": {
+    "pattern": "^v[1-9][0-9]*$",
+    "initial": "v1",
+    "increment_on_revision": true,
+    "approval_bound_to_exact_version": true,
+    "invalidate_approval_after_change": true
+  },
+  "required_work_item_fields": [
+    "id",
+    "status",
+    "approval_mode",
+    "artifact_version",
+    "platforms",
+    "division",
+    "agent_id",
+    "integration_status"
+  ],
+  "integration_status_values": [
+    "NOT_CONNECTED",
+    "CONNECTED",
+    "ERROR"
+  ],
+  "unconnected_integration_behavior": {
+    "must_be_marked_explicitly": true,
+    "allow_claiming_external_action_succeeded": false,
+    "block_external_action_until_connected": true
+  }
+}

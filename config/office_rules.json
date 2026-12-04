@@ -1,0 +1,200 @@
+{
+  "schema_version": "v1",
+  "platforms": [
+    "fb_pro",
+    "youtube",
+    "tiktok"
+  ],
+  "approval_modes": {
+    "semi_auto": {
+      "description": "Agen menyiapkan pekerjaan dan meminta persetujuan manusia pada titik pemeriksaan yang ditentukan.",
+      "automated_preapproval_work": true,
+      "explicit_owner_approval_before_publish": true
+    },
+    "strict": {
+      "description": "Setiap tahap pemeriksaan wajib lulus dan persetujuan manusia harus tercatat sebelum publikasi.",
+      "automated_preapproval_work": true,
+      "require_all_quality_gates": true,
+      "explicit_owner_approval_before_publish": true
+    },
+    "full_auto": {
+      "description": "Otomatisasi boleh menjalankan langkah pra-persetujuan; publikasi tetap menunggu persetujuan manusia eksplisit.",
+      "automated_preapproval_work": true,
+      "explicit_owner_approval_before_publish": true,
+      "may_bypass_owner_approval": false
+    }
+  },
+  "divisions": [
+    {
+      "id": "research",
+      "name": "Riset",
+      "agents": [
+        {
+          "id": "brief_intake",
+          "name": "Agen Penerima Brief",
+          "responsibility": "Mencatat tujuan, audiens, kanal, batasan, materi masukan, dan informasi yang belum tersedia."
+        },
+        {
+          "id": "source_research",
+          "name": "Agen Riset Sumber",
+          "responsibility": "Mencari sumber yang dapat diperiksa dan mencatat URL, penerbit, tanggal, serta fakta yang digunakan."
+        },
+        {
+          "id": "fact_checker",
+          "name": "Agen Pemeriksa Fakta",
+          "responsibility": "Memeriksa klaim terhadap sumber tepercaya serta menandai pertentangan dan ketidakpastian."
+        },
+        {
+          "id": "audience_strategy",
+          "name": "Agen Strategi Audiens",
+          "responsibility": "Menyusun arahan editorial berdasar brief dan bukti tanpa mengarang profil audiens."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "name": "Produksi",
+      "agents": [
+        {
+          "id": "content_planner",
+          "name": "Agen Perencana Konten",
+          "responsibility": "Membuat kerangka, sudut pandang, dan rencana aset dari brief yang telah diperiksa."
+        },
+        {
+          "id": "script_writer",
+          "name": "Agen Penulis Naskah",
+          "responsibility": "Menyusun naskah dan teks yang akurat, orisinal, dan sesuai arahan editorial."
+        },
+        {
+          "id": "visual_producer",
+          "name": "Agen Produksi Visual",
+          "responsibility": "Menyiapkan arahan visual dan kebutuhan aset dengan menghormati hak penggunaan dan batasan merek."
+        },
+        {
+          "id": "editor",
+          "name": "Agen Editor",
+          "responsibility": "Menyunting bahasa, konsistensi, aksesibilitas, fakta, dan kesesuaian brief."
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "name": "Distribusi",
+      "agents": [
+        {
+          "id": "channel_adapter",
+          "name": "Agen Adaptasi Kanal",
+          "responsibility": "Menyesuaikan materi secara terpisah untuk setiap platform sasaran."
+        },
+        {
+          "id": "scheduler",
+          "name": "Agen Penjadwalan",
+          "responsibility": "Menyiapkan usulan jadwal dan metadata tanpa menjanjikan performa."
+        },
+        {
+          "id": "channel_compliance",
+          "name": "Agen Pemeriksa Kepatuhan Kanal",
+          "responsibility": "Memeriksa aturan platform dan menandai potensi pelanggaran atau kebutuhan pemeriksaan manusia."
+        },
+        {
+          "id": "publisher",
+          "name": "Agen Pengelola Publikasi",
+          "responsibility": "Menyiapkan paket publikasi; tidak menerbitkan atau mengubah materi tanpa otorisasi."
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluasi",
+      "agents": [
+        {
+          "id": "quality_reviewer",
+          "name": "Agen Pemeriksa Mutu",
+          "responsibility": "Memeriksa kelengkapan, ketepatan, konsistensi, dan kepatuhan."
+        },
+        {
+          "id": "performance_evaluator",
+          "name": "Agen Evaluasi Kinerja",
+          "responsibility": "Merangkum metrik yang tersedia dengan sumber dan rentang waktu yang jelas."
+        },
+        {
+          "id": "learning",
+          "name": "Agen Pembelajaran",
+          "responsibility": "Menyusun rekomendasi dari data dan umpan balik terverifikasi tanpa mengubah arsip atau kebijakan."
+        },
+        {
+          "id": "audit_log",
+          "name": "Agen Audit dan Log",
+          "responsibility": "Mencatat keputusan, sumber, versi, persetujuan, perubahan, dan hasil proses."
+        }
+      ]
+    }
+  ],
+  "anti_hallucination": {
+    "require_verifiable_sources_for_material_factual_claims": true,
+    "record_source_and_access_date": true,
+    "distinguish_fact_interpretation_recommendation_and_creative_content": true,
+    "state_unknown_or_conflicting_evidence_explicitly": true,
+    "forbid_fabricated_sources_metrics_approvals_or_action_results": true
+  },
+  "artifact_versioning": {
+    "pattern": "^v[1-9][0-9]*$",
+    "start_version": "v1",
+    "increment_on_each_change": true,
+    "retain_immutable_history": true,
+    "approval_is_bound_to_exact_version": true,
+    "changes_invalidate_prior_approval": true
+  },
+  "archive_protection": {
+    "completed_archive_append_only": true,
+    "rejected_archive_append_only": true,
+    "changes_or_deletion_require_authorized_human": true,
+    "record_all_archive_actions": true
+  },
+  "publication_gate": {
+    "explicit_human_owner_approval_required": true,
+    "approval_must_match_artifact_version": true,
+    "approval_must_include_platforms": true,
+    "schedule_or_publish_without_approval_forbidden": true
+  },
+  "integrations": [
+    {
+      "id": "fb_pro",
+      "platform": "fb_pro",
+      "connected": false,
+      "status": "NOT_CONNECTED",
+      "configured": false,
+      "credentials_configured": false
+    },
+    {
+      "id": "youtube",
+      "platform": "youtube",
+      "connected": false,
+      "status": "NOT_CONNECTED",
+      "configured": false,
+      "credentials_configured": false
+    },
+    {
+      "id": "tiktok",
+      "platform": "tiktok",
+      "connected": false,
+      "status": "NOT_CONNECTED",
+      "configured": false,
+      "credentials_configured": false
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "platform_analytics",
+      "connected": false,
+      "status": "NOT_CONNECTED",
+      "last_verified_at": null
+    },
+    {
+      "id": "external_research_sources",
+      "connected": false,
+      "status": "NOT_CONNECTED",
+      "last_verified_at": null
+    }
+  ]
+}
