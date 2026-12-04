@@ -759,6 +759,99 @@ main {
   font-weight: 850;
 }
 
+.agent-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  overflow: visible;
+  color: var(--cyan);
+}
+
+.zone-production .agent-avatar {
+  color: var(--violet);
+}
+
+.zone-distribution .agent-avatar {
+  color: var(--amber);
+}
+
+.zone-evaluation .agent-avatar {
+  color: var(--green);
+}
+
+.avatar-torso {
+  fill: currentColor;
+}
+
+.avatar-arm {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.avatar-arm--right {
+  transition: transform 160ms ease;
+}
+
+.avatar-face {
+  fill: #e7b895;
+}
+
+.avatar-hair {
+  fill: #34445b;
+}
+
+.avatar-eye {
+  fill: #182232;
+}
+
+.avatar-smile {
+  fill: none;
+  stroke: #815a4a;
+  stroke-linecap: round;
+  stroke-width: 0.8;
+}
+
+.agent-desk[data-visual-status="IN_PROGRESS"] .avatar-arm--right {
+  animation: avatar-work 700ms ease-in-out infinite alternate;
+}
+
+.agent-desk[data-visual-status="WAITING_OWNER_APPROVAL"] .avatar-arm--right {
+  transform: translate(-2px, -4px) rotate(-38deg);
+}
+
+.agent-desk[data-visual-status="REVISION_NEEDED"] .avatar-face {
+  transform: rotate(-6deg);
+  transform-origin: 18px 15px;
+}
+
+.agent-desk[data-visual-status="BLOCKED"] .agent-avatar,
+.agent-desk[data-visual-status="ERROR"] .agent-avatar,
+.agent-desk[data-visual-status="REJECTED"] .agent-avatar {
+  color: var(--red);
+}
+
+.agent-desk[data-visual-status="WAITING_OWNER_APPROVAL"] .agent-avatar {
+  color: var(--amber);
+}
+
+.agent-desk[data-visual-status="REVISION_NEEDED"] .agent-avatar {
+  color: var(--violet);
+}
+
+.agent-desk[data-visual-status="COMPLETED"] .agent-avatar,
+.agent-desk[data-visual-status="IDLE"] .agent-avatar {
+  color: var(--green);
+}
+
+@keyframes avatar-work {
+  from { transform: rotate(12deg); }
+  to { transform: rotate(-18deg); }
+}
+
 .agent-copy {
   display: grid;
   min-width: 0;

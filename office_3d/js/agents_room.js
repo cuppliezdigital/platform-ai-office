@@ -27,6 +27,21 @@
     distribution: "Distribusi & Interaksi",
     evaluation: "Evaluasi & Manajemen",
   };
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const visualStatuses = new Set([
+    "IDLE",
+    "QUEUED",
+    "IN_PROGRESS",
+    "GUARD_REVIEW",
+    "QA_REVIEW",
+    "WAITING_OWNER_APPROVAL",
+    "REVISION_NEEDED",
+    "BLOCKED",
+    "COMPLETED",
+    "REJECTED",
+    "ERROR",
+  ]);
+  const deskByAgentId = new Map();
 
   const detail = document.getElementById("agent-detail");
   const backendStatus = document.getElementById("backend-status");
@@ -34,12 +49,41 @@
   const viewToggle = document.getElementById("view-toggle");
   const motionToggle = document.getElementById("motion-toggle");
 
+  function makeAvatar() {
+    const avatar = document.createElementNS(svgNamespace, "svg");
+    avatar.setAttribute("class", "agent-avatar");
+    avatar.setAttribute("viewBox", "0 0 36 36");
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.setAttribute("focusable", "false");
+
+    const shapes = [
+      ["path", "avatar-torso", { d: "M6 35c.7-7 4.7-10 12-10s11.3 3 12 10H6Z" }],
+      ["path", "avatar-arm avatar-arm--left", { d: "m10 27-4 5" }],
+      ["path", "avatar-arm avatar-arm--right", { d: "m26 27 4 5" }],
+      ["circle", "avatar-face", { cx: "18", cy: "15", r: "7" }],
+      ["path", "avatar-hair", { d: "M11 14c0-6 3-9 7-9s7 3 7 9c-2-2-4-3-7-3s-5 1-7 3Z" }],
+      ["circle", "avatar-eye", { cx: "15.5", cy: "15.5", r: ".65" }],
+      ["circle", "avatar-eye", { cx: "20.5", cy: "15.5", r: ".65" }],
+      ["path", "avatar-smile", { d: "M15.5 18.5c1.5 1.2 3.5 1.2 5 0" }],
+    ];
+    for (const [tag, className, attributes] of shapes) {
+      const shape = document.createElementNS(svgNamespace, tag);
+      shape.setAttribute("class", className);
+      for (const [name, value] of Object.entries(attributes)) {
+        shape.setAttribute(name, value);
+      }
+      avatar.append(shape);
+    }
+    return avatar;
+  }
+
   function makeDesk(agent) {
     const listItem = document.createElement("li");
     const button = document.createElement("button");
     button.className = "agent-desk";
     button.type = "button";
     button.dataset.agentId = agent.id;
+    button.dataset.visualStatus = "NOT_CONNECTED";
     button.setAttribute(
       "aria-label",
       `${String(agent.order).padStart(2, "0")} ${agent.name}. Status kerja belum tersedia karena backend belum terhubung.`,
@@ -61,7 +105,8 @@
     status.textContent = "BELUM TERHUBUNG";
 
     copy.append(name, status);
-    button.append(number, copy);
+    button.append(number, makeAvatar(), copy);
+    deskByAgentId.set(agent.id, button);
     button.addEventListener("click", () => {
       if (!detail) {
         return;
@@ -76,6 +121,30 @@
     listItem.append(button);
     return listItem;
   }
+
+  window.OfficeDeskVisual = Object.freeze({
+    setStatus(update) {
+      if (
+        !update
+        || typeof update.agentId !== "string"
+        || !visualStatuses.has(update.status)
+        || update.connected !== true
+        || update.verified !== true
+        || typeof update.source !== "string"
+        || !update.source.trim()
+        || typeof update.verifiedAt !== "string"
+        || !update.verifiedAt.trim()
+      ) {
+        return false;
+      }
+      const desk = deskByAgentId.get(update.agentId);
+      if (!desk) {
+        return false;
+      }
+      desk.dataset.visualStatus = update.status;
+      return true;
+    },
+  });
 
   for (const zone of Object.keys(zoneNames)) {
     const list = document.querySelector(`[data-agent-zone="${zone}"]`);
