@@ -21,29 +21,29 @@ class ApprovalMode(str, Enum):
 
 
 class Division(str, Enum):
-    RESEARCH = "research"
-    PRODUCTION = "production"
-    DISTRIBUTION = "distribution"
-    EVALUATION = "evaluation"
+    RESEARCH_STRATEGY = "research_strategy"
+    CONTENT_PRODUCTION = "content_production"
+    DISTRIBUTION_INTERACTION = "distribution_interaction"
+    EVALUATION_MANAGEMENT = "evaluation_management"
 
 
 class AgentId(str, Enum):
-    BRIEF_INTAKE = "brief_intake"
-    SOURCE_RESEARCH = "source_research"
-    FACT_CHECKER = "fact_checker"
-    AUDIENCE_STRATEGY = "audience_strategy"
-    CONTENT_PLANNER = "content_planner"
-    SCRIPT_WRITER = "script_writer"
-    VISUAL_PRODUCER = "visual_producer"
-    EDITOR = "editor"
-    CHANNEL_ADAPTER = "channel_adapter"
-    SCHEDULER = "scheduler"
-    CHANNEL_COMPLIANCE = "channel_compliance"
-    PUBLISHER = "publisher"
-    QUALITY_REVIEWER = "quality_reviewer"
-    PERFORMANCE_EVALUATOR = "performance_evaluator"
-    LEARNING = "learning"
-    AUDIT_LOG = "audit_log"
+    TREND_ANALYST = "01_trend_analyst"
+    AUDIENCE_RESEARCHER = "02_audience_researcher"
+    POLICY_GUARD = "03_policy_guard"
+    CONTENT_STRATEGIST = "04_content_strategist"
+    CONTENT_PLANNER = "05_content_planner"
+    SCRIPTWRITER = "06_scriptwriter"
+    COPYWRITER = "07_copywriter"
+    VISUAL_DIRECTOR = "08_visual_director"
+    VIDEO_PRODUCER = "09_video_producer"
+    ARCHIVE_LIBRARIAN = "10_archive_librarian"
+    PLATFORM_ADAPTER = "11_platform_adapter"
+    PLATFORM_PUBLISHER = "12_platform_publisher"
+    COMMUNITY_MANAGER = "13_community_manager"
+    QA_AUDITOR = "14_qa_auditor"
+    QUALITY_EVALUATOR = "15_quality_evaluator"
+    ORCHESTRATOR = "16_orchestrator"
 
 
 class WorkflowStatus(str, Enum):
