@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    >
+    <meta name="theme-color" content="#090d16">
+    <title>AI Office 3D — Ruang Kerja Agen</title>
+    <link rel="stylesheet" href="./css/theme.css">
+    <script defer src="./js/scene_setup.js"></script>
+    <script defer src="./js/agents_room.js"></script>
+    <script defer src="./js/inspector_panel.js"></script>
+    <script defer src="./js/chat_panel.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#office-floorplan">Langsung ke ruang agen</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AO</div>
+        <div>
+          <p class="eyebrow">CONTENT OPERATIONS</p>
+          <h1>AI Office <span>3D</span></h1>
+        </div>
+      </div>
+      <div class="topbar-status" aria-label="Status koneksi">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span>BACKEND <strong id="backend-status">BELUM TERHUBUNG</strong></span>
+        <span class="status-divider" aria-hidden="true"></span>
+        <span>DATA LIVE <strong id="live-data-status">BELUM TERHUBUNG</strong></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-row" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">WORKSPACE / OPERATIONS FLOOR</p>
+          <h2 id="page-title">Ruang kendali konten</h2>
+          <p class="intro-copy">
+            Peta visual 16 agen, meja Owner, dan alur estafet. Status operasional
+            baru ditampilkan setelah sumber backend terhubung dan terverifikasi.
+          </p>
+          <ul class="platform-list" aria-label="Kanal sasaran">
+            <li>FB Pro</li>
+            <li>YouTube</li>
+            <li>TikTok</li>
+          </ul>
+        </div>
+        <div class="view-controls" aria-label="Pengaturan tampilan">
+          <button id="view-toggle" class="quiet-button" type="button" aria-pressed="false">
+            Tampilan 2D
+          </button>
+          <button id="motion-toggle" class="quiet-button" type="button" aria-pressed="false">
+            Kurangi gerakan
+          </button>
+        </div>
+      </section>
+
+      <section class="connection-banner" aria-labelledby="connection-title" role="status">
+        <div class="connection-icon" aria-hidden="true">!</div>
+        <div>
+          <h3 id="connection-title">Mode visual — belum terhubung</h3>
+          <p>
+            Backend workflow, status meja, dan data live belum terhubung.
+            Label “Belum terhubung” bukan status kerja atau metrik.
+          </p>
+        </div>
+        <span class="connection-badge">NOT CONNECTED</span>
+      </section>
+
+      <section class="wallboard panel" aria-labelledby="wallboard-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HANDOFF WALLBOARD</p>
+            <h2 id="wallboard-title">Alur perpindahan tugas</h2>
+          </div>
+          <span class="schematic-badge">ALUR SKEMA · BUKAN DATA LIVE</span>
+        </div>
+        <ol class="handoff-flow" aria-label="Tahapan status estafet">
+          <li><span class="flow-index">01</span><span>QUEUED</span></li>
+          <li><span class="flow-index">02</span><span>IN_PROGRESS</span></li>
+          <li><span class="flow-index">03</span><span>GUARD_REVIEW</span></li>
+          <li><span class="flow-index">04</span><span>QA_REVIEW</span></li>
+          <li class="approval-step"><span class="flow-index">05</span><span>WAITING_OWNER_APPROVAL</span></li>
+          <li class="terminal-step"><span class="flow-index">06</span><span>COMPLETED</span></li>
+        </ol>
+        <div class="flow-branches">
+          <span>Perlu revisi: <strong>REVISION_NEEDED</strong> → kembali ke pekerjaan</span>
+          <span>Ditahan: <strong>BLOCKED</strong></span>
+          <span>Ditolak: <strong>REJECTED</strong></span>
+        </div>
+        <ol class="handoff-route" aria-label="Alur estafet antar-meja dan divisi">
+          <li><span>01–03</span> Riset &amp; Strategi</li>
+          <li><span>04–10</span> Produksi Konten</li>
+          <li><span>11–13</span> Distribusi &amp; Interaksi</li>
+          <li><span>14–16</span> Evaluasi &amp; Manajemen</li>
+          <li class="owner-route"><span>OWNER</span> Persetujuan manusia</li>
+        </ol>
+        <p class="wallboard-note">
+          Tidak ada tugas aktif yang dimuat. Perubahan dan revisi kembali ke meja yang bertanggung jawab;
+          persetujuan Owner wajib untuk versi artefak yang tepat.
+        </p>
+      </section>
+
+      <section id="office-floorplan" class="office-panel panel" aria-labelledby="floor-title">
+        <div class="section-heading floor-heading">
+          <div>
+            <p class="eyebrow">FLOORPLAN / CSS 3D</p>
+            <h2 id="floor-title">Lantai operasi</h2>
+          </div>
+          <p id="scene-status" class="scene-status">Menyiapkan tampilan 3D lokal…</p>
+        </div>
+        <div class="desk-status-legend" aria-label="Legenda status kerja meja">
+          <div class="legend-heading">
+            <h3>Status kerja meja</h3>
+            <p>Status aktual belum tersedia tanpa koneksi backend/live.</p>
+          </div>
+          <ul>
+            <li><span class="state-swatch state-idle" aria-hidden="true"></span>Idle</li>
+            <li><span class="state-swatch state-working" aria-hidden="true"></span>Working</li>
+            <li><span class="state-swatch state-approval" aria-hidden="true"></span>Waiting Approval</li>
+            <li><span class="state-swatch state-revision" aria-hidden="true"></span>Revision</li>
+            <li><span class="state-swatch state-blocked" aria-hidden="true"></span>Blocked</li>
+            <li><span class="state-swatch state-error" aria-hidden="true"></span>Error</li>
+          </ul>
+        </div>
+
+        <p id="scene-description" class="visually-hidden">
+          Ruang kerja berisi empat zona divisi, enam belas meja agen, meja Owner,
+          dan wallboard alur estafet. Data operasional belum terhubung.
+        </p>
+        <div id="office-scene" class="office-scene" aria-describedby="scene-description">
+          <div id="scene-ornaments" class="scene-ornaments" aria-hidden="true"></div>
+          <div class="room-layout">
+            <div class="division-grid">
+              <section class="division-zone zone-research" aria-labelledby="research-title">
+                <div class="zone-heading">
+                  <span class="zone-number">01</span>
+                  <div>
+                    <h3 id="research-title">Riset &amp; Strategi</h3>
+                    <p>Meja agen 01–03</p>
+                  </div>
+                </div>
+                <ol class="agent-grid" data-agent-zone="research" aria-label="Meja agen Riset dan Strategi"></ol>
+              </section>
+
+              <section class="division-zone zone-production" aria-labelledby="production-title">
+                <div class="zone-heading">
+                  <span class="zone-number">02</span>
+                  <div>
+                    <h3 id="production-title">Produksi Konten</h3>
+                    <p>Meja agen 04–10</p>
+                  </div>
+                </div>
+                <ol class="agent-grid" data-agent-zone="production" aria-label="Meja agen Produksi Konten"></ol>
+              </section>
+
+              <section class="division-zone zone-distribution" aria-labelledby="distribution-title">
+                <div class="zone-heading">
+                  <span class="zone-number">03</span>
+                  <div>
+                    <h3 id="distribution-title">Distribusi &amp; Interaksi</h3>
+                    <p>Meja agen 11–13</p>
+                  </div>
+                </div>
+                <ol class="agent-grid" data-agent-zone="distribution" aria-label="Meja agen Distribusi dan Interaksi"></ol>
+              </section>
+
+              <section class="division-zone zone-evaluation" aria-labelledby="evaluation-title">
+                <div class="zone-heading">
+                  <span class="zone-number">04</span>
+                  <div>
+                    <h3 id="evaluation-title">Evaluasi &amp; Manajemen</h3>
+                    <p>Meja agen 14–16</p>
+                  </div>
+                </div>
+                <ol class="agent-grid" data-agent-zone="evaluation" aria-label="Meja agen Evaluasi dan Manajemen"></ol>
+              </section>
+            </div>
+
+            <aside class="owner-desk" aria-labelledby="owner-title">
+              <div class="owner-avatar" aria-hidden="true">O</div>
+              <div>
+                <p class="eyebrow">HUMAN APPROVAL GATE</p>
+                <h3 id="owner-title">Meja Owner</h3>
+                <p>Persetujuan eksplisit untuk versi dan kanal yang tepat.</p>
+                <span class="desk-status"><span aria-hidden="true"></span> Status persetujuan belum tersedia</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="agent-detail" class="agent-detail" aria-live="polite" aria-atomic="true">
+          Pilih meja agen untuk melihat identitas dan status koneksinya.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AI Office · tampilan lokal</span>
+      <span>Backend: belum terhubung · Live status: belum tersedia</span>
+    </footer>
+  </body>
+</html>

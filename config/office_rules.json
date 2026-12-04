@@ -26,106 +26,106 @@
   },
   "divisions": [
     {
-      "id": "research",
-      "name": "Riset",
+      "id": "research_strategy",
+      "name": "Riset & Strategi",
       "agents": [
         {
-          "id": "brief_intake",
-          "name": "Agen Penerima Brief",
-          "responsibility": "Mencatat tujuan, audiens, kanal, batasan, materi masukan, dan informasi yang belum tersedia."
+          "id": "01_trend_analyst",
+          "name": "Trend Analyst",
+          "responsibility": "Merangkum tren konten hanya dari bukti terverifikasi yang diberikan; tidak mengarang tren atau metrik."
         },
         {
-          "id": "source_research",
-          "name": "Agen Riset Sumber",
-          "responsibility": "Mencari sumber yang dapat diperiksa dan mencatat URL, penerbit, tanggal, serta fakta yang digunakan."
+          "id": "02_audience_researcher",
+          "name": "Audience Researcher",
+          "responsibility": "Merangkum kebutuhan audiens hanya dari bukti yang diberikan, berizin, dan dapat diverifikasi."
         },
         {
-          "id": "fact_checker",
-          "name": "Agen Pemeriksa Fakta",
-          "responsibility": "Memeriksa klaim terhadap sumber tepercaya serta menandai pertentangan dan ketidakpastian."
-        },
-        {
-          "id": "audience_strategy",
-          "name": "Agen Strategi Audiens",
-          "responsibility": "Menyusun arahan editorial berdasar brief dan bukti tanpa mengarang profil audiens."
+          "id": "03_policy_guard",
+          "name": "Policy Guard",
+          "responsibility": "Memeriksa kepatuhan FB Pro, YouTube, dan TikTok berdasarkan sumber kebijakan yang diberikan dan dapat diverifikasi."
         }
       ]
     },
     {
-      "id": "production",
-      "name": "Produksi",
+      "id": "content_production",
+      "name": "Produksi Konten",
       "agents": [
         {
-          "id": "content_planner",
-          "name": "Agen Perencana Konten",
-          "responsibility": "Membuat kerangka, sudut pandang, dan rencana aset dari brief yang telah diperiksa."
+          "id": "04_content_strategist",
+          "name": "Content Strategist",
+          "responsibility": "Menyusun arahan editorial terdokumentasi dari riset dan sasaran yang telah disetujui."
         },
         {
-          "id": "script_writer",
-          "name": "Agen Penulis Naskah",
-          "responsibility": "Menyusun naskah dan teks yang akurat, orisinal, dan sesuai arahan editorial."
+          "id": "05_content_planner",
+          "name": "Content Planner",
+          "responsibility": "Membuat kerangka konten berversi dan rencana produksi dari brief yang disetujui."
         },
         {
-          "id": "visual_producer",
-          "name": "Agen Produksi Visual",
-          "responsibility": "Menyiapkan arahan visual dan kebutuhan aset dengan menghormati hak penggunaan dan batasan merek."
+          "id": "06_scriptwriter",
+          "name": "Scriptwriter",
+          "responsibility": "Menulis naskah orisinal dari brief yang ditinjau serta menandai fakta, framing kreatif, dan ketidakpastian."
         },
         {
-          "id": "editor",
-          "name": "Agen Editor",
-          "responsibility": "Menyunting bahasa, konsistensi, aksesibilitas, fakta, dan kesesuaian brief."
+          "id": "07_copywriter",
+          "name": "Copywriter",
+          "responsibility": "Menulis caption, judul, ajakan bertindak, dan teks pendukung dari masukan yang ditinjau."
+        },
+        {
+          "id": "08_visual_director",
+          "name": "Visual Director",
+          "responsibility": "Membuat konsep visual aksesibel dan brief aset yang sesuai dengan kanal sasaran."
+        },
+        {
+          "id": "09_video_producer",
+          "name": "Video Producer",
+          "responsibility": "Menyiapkan rencana produksi video, daftar shot, dan persyaratan aksesibilitas per kanal."
+        },
+        {
+          "id": "10_archive_librarian",
+          "name": "Archive Librarian",
+          "responsibility": "Menyimpan artefak berversi secara append-only dan mengarahkan versi tepat ke arsip selesai atau ditolak."
         }
       ]
     },
     {
-      "id": "distribution",
-      "name": "Distribusi",
+      "id": "distribution_interaction",
+      "name": "Distribusi & Interaksi",
       "agents": [
         {
-          "id": "channel_adapter",
-          "name": "Agen Adaptasi Kanal",
-          "responsibility": "Menyesuaikan materi secara terpisah untuk setiap platform sasaran."
+          "id": "11_platform_adapter",
+          "name": "Platform Adapter",
+          "responsibility": "Membuat adaptasi dan metadata berbeda untuk setiap kanal tanpa menerbitkan konten."
         },
         {
-          "id": "scheduler",
-          "name": "Agen Penjadwalan",
-          "responsibility": "Menyiapkan usulan jadwal dan metadata tanpa menjanjikan performa."
+          "id": "12_platform_publisher",
+          "name": "Platform Publisher",
+          "responsibility": "Menyiapkan paket publikasi per kanal dan melaporkan kesiapan integrasi; tidak memanggil API publikasi."
         },
         {
-          "id": "channel_compliance",
-          "name": "Agen Pemeriksa Kepatuhan Kanal",
-          "responsibility": "Memeriksa aturan platform dan menandai potensi pelanggaran atau kebutuhan pemeriksaan manusia."
-        },
-        {
-          "id": "publisher",
-          "name": "Agen Pengelola Publikasi",
-          "responsibility": "Menyiapkan paket publikasi; tidak menerbitkan atau mengubah materi tanpa otorisasi."
+          "id": "13_community_manager",
+          "name": "Community Manager",
+          "responsibility": "Mengklasifikasikan umpan balik komunitas yang diberikan dan menyusun balasan yang sopan untuk ditinjau manusia."
         }
       ]
     },
     {
-      "id": "evaluation",
-      "name": "Evaluasi",
+      "id": "evaluation_management",
+      "name": "Evaluasi & Manajemen",
       "agents": [
         {
-          "id": "quality_reviewer",
-          "name": "Agen Pemeriksa Mutu",
-          "responsibility": "Memeriksa kelengkapan, ketepatan, konsistensi, dan kepatuhan."
+          "id": "14_qa_auditor",
+          "name": "QA Auditor",
+          "responsibility": "Mengaudit mutu artefak dan kepatuhan per kanal tanpa menyetujui atau menerbitkan konten."
         },
         {
-          "id": "performance_evaluator",
-          "name": "Agen Evaluasi Kinerja",
-          "responsibility": "Merangkum metrik yang tersedia dengan sumber dan rentang waktu yang jelas."
+          "id": "15_quality_evaluator",
+          "name": "Quality Evaluator",
+          "responsibility": "Mengevaluasi kelengkapan, dukungan fakta, kesesuaian kanal, aksesibilitas, dan kepatuhan tanpa menyetujui pekerjaannya sendiri."
         },
         {
-          "id": "learning",
-          "name": "Agen Pembelajaran",
-          "responsibility": "Menyusun rekomendasi dari data dan umpan balik terverifikasi tanpa mengubah arsip atau kebijakan."
-        },
-        {
-          "id": "audit_log",
-          "name": "Agen Audit dan Log",
-          "responsibility": "Mencatat keputusan, sumber, versi, persetujuan, perubahan, dan hasil proses."
+          "id": "16_orchestrator",
+          "name": "Orchestrator",
+          "responsibility": "Merutekan pekerjaan, melacak status dan dependensi eksplisit, serta menjaga approval gate manusia."
         }
       ]
     }

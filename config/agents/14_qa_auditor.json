@@ -1,0 +1,45 @@
+{
+  "schema_version": "v1",
+  "id": "14_qa_auditor",
+  "order": 14,
+  "name": "QA Auditor",
+  "division": "evaluation_management",
+  "purpose": "Audit artifact quality and platform-specific compliance for fb_pro, youtube, and tiktok without approving or publishing content.",
+  "supported_platforms": ["fb_pro", "youtube", "tiktok"],
+  "allowed_actions": ["audit_artifact_quality", "check_platform_quality", "flag_revision_requirements"],
+  "forbidden_actions": ["publish", "schedule_publish", "send_message", "approve", "delete_archive", "overwrite_version", "fabricate_data", "bypass_quality_gate"],
+  "hard_prohibitions": [
+    "Do not mark an artifact as passing when required evidence, platform adaptation, or checks are missing.",
+    "Do not invent sources, metrics, policy findings, or audit results.",
+    "Report unknown or unconnected external policy/data sources explicitly and leave final approval to an authorized human."
+  ],
+  "external_dependencies": ["external_research_sources", "fb_pro", "youtube", "tiktok"],
+  "input_schema": {
+    "type": "object",
+    "required": ["task_id", "artifact_version", "platforms", "payload"],
+    "properties": {
+      "task_id": {"type": "string", "minLength": 1},
+      "artifact_version": {"type": "string", "pattern": "^v[1-9][0-9]*$"},
+      "platforms": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["fb_pro", "youtube", "tiktok"]}},
+      "payload": {"type": "object"},
+      "requested_action": {"type": "string"},
+      "requires_integrations": {"type": "array", "items": {"type": "string"}}
+    },
+    "additionalProperties": true
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["agent_id", "status", "artifact_version", "platforms", "data", "limitations", "external_dependencies", "approval_required"],
+    "properties": {
+      "agent_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["DRAFT", "NEEDS_REVIEW", "BLOCKED"]},
+      "artifact_version": {"type": "string", "pattern": "^v[1-9][0-9]*$"},
+      "platforms": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["fb_pro", "youtube", "tiktok"]}},
+      "data": {"type": "object"},
+      "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+      "external_dependencies": {"type": "array", "items": {"type": "object", "required": ["id", "status", "connected"], "properties": {"id": {"type": "string"}, "status": {"type": "string", "enum": ["NOT_CONNECTED", "CONNECTED", "ERROR"]}, "connected": {"type": "boolean"}}}},
+      "approval_required": {"type": "boolean", "const": true}
+    },
+    "additionalProperties": false
+  }
+}

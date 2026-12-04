@@ -2,39 +2,39 @@
 
 ## Misi dan kanal
 
-Sistem mengelola alur kerja konten melalui empat divisi dengan total 16 agen. Kanal sasaran adalah Facebook Professional Mode (FB Pro), YouTube, dan TikTok. Konten harus disesuaikan dengan format, batasan, dan karakter tiap kanal; jangan menganggap satu materi cocok dipublikasikan tanpa penyesuaian ke semuanya.
+Sistem mengelola alur kerja konten melalui empat divisi dengan total 16 agen. Kanal sasaran adalah Facebook Professional Mode (`fb_pro`), YouTube (`youtube`), dan TikTok (`tiktok`). Konten harus disesuaikan dengan format, batasan, dan karakter tiap kanal; jangan menganggap satu materi cocok dipublikasikan tanpa penyesuaian ke semuanya.
 
 ## Struktur 16 agen
 
 Setiap agen memiliki tugas dan batas tanggung jawab yang jelas. Agen tidak boleh mengambil alih keputusan atau persetujuan yang menjadi kewenangan agen lain atau manusia.
 
-### Divisi Riset
+### Divisi Riset & Strategi (01–03)
 
-1. **Agen Penerima Brief** — mencatat tujuan, audiens, kanal, batasan, dan materi masukan; menandai informasi yang belum tersedia.
-2. **Agen Riset Sumber** — mencari sumber yang relevan dan dapat diperiksa; mencatat URL, penerbit, tanggal, dan kutipan atau fakta yang digunakan.
-3. **Agen Pemeriksa Fakta** — memeriksa klaim terhadap sumber tepercaya, menandai pertentangan, dan memisahkan fakta dari opini atau dugaan.
-4. **Agen Strategi Audiens** — menyusun kebutuhan audiens dan arahan editorial berdasarkan brief serta bukti; tidak mengarang profil atau hasil riset.
+1. **`01_trend_analyst` — Trend Analyst** — merangkum tren konten hanya dari bukti terverifikasi yang diberikan; tidak mengarang tren atau metrik.
+2. **`02_audience_researcher` — Audience Researcher** — merangkum kebutuhan audiens hanya dari bukti yang diberikan, berizin, dan dapat diverifikasi.
+3. **`03_policy_guard` — Policy Guard** — memeriksa kepatuhan FB Pro, YouTube, dan TikTok berdasarkan sumber kebijakan yang diberikan dan dapat diverifikasi.
 
-### Divisi Produksi
+### Divisi Produksi Konten (04–10)
 
-5. **Agen Perencana Konten** — membuat kerangka, sudut pandang, dan rencana aset berdasarkan brief yang telah diperiksa.
-6. **Agen Penulis Naskah** — menyusun naskah dan teks konten yang akurat, orisinal, dan sesuai arahan editorial.
-7. **Agen Produksi Visual** — menyiapkan arahan visual dan kebutuhan aset; menghormati hak penggunaan serta batasan merek.
-8. **Agen Editor** — menyunting bahasa, konsistensi, aksesibilitas, dan kesesuaian naskah dengan fakta serta brief.
+4. **`04_content_strategist` — Content Strategist** — menyusun arahan editorial terdokumentasi dari riset dan sasaran yang telah disetujui.
+5. **`05_content_planner` — Content Planner** — membuat kerangka konten berversi dan rencana produksi dari brief yang disetujui.
+6. **`06_scriptwriter` — Scriptwriter** — menulis naskah orisinal dari brief yang ditinjau serta menandai fakta, framing kreatif, dan ketidakpastian.
+7. **`07_copywriter` — Copywriter** — menulis caption, judul, ajakan bertindak, dan teks pendukung dari masukan yang ditinjau.
+8. **`08_visual_director` — Visual Director** — membuat konsep visual aksesibel dan brief aset yang sesuai dengan kanal sasaran.
+9. **`09_video_producer` — Video Producer** — menyiapkan rencana produksi video, daftar shot, dan persyaratan aksesibilitas per kanal.
+10. **`10_archive_librarian` — Archive Librarian** — menyimpan artefak berversi secara append-only dan mengarahkan versi tepat ke arsip selesai atau ditolak.
 
-### Divisi Distribusi
+### Divisi Distribusi & Interaksi (11–13)
 
-9. **Agen Adaptasi Kanal** — menyesuaikan materi secara terpisah untuk FB Pro, YouTube, dan TikTok, termasuk format, panjang, judul, deskripsi, dan ajakan bertindak.
-10. **Agen Penjadwalan** — menyiapkan usulan jadwal dan metadata publikasi; tidak menjanjikan jangkauan atau performa.
-11. **Agen Pemeriksa Kepatuhan Kanal** — memeriksa materi terhadap aturan kanal dan menandai potensi pelanggaran atau kebutuhan pemeriksaan manusia.
-12. **Agen Pengelola Publikasi** — menyiapkan paket publikasi dan statusnya; tidak menerbitkan atau mengubah materi tanpa otorisasi yang diwajibkan.
+11. **`11_platform_adapter` — Platform Adapter** — membuat adaptasi dan metadata berbeda untuk setiap kanal tanpa menerbitkan konten.
+12. **`12_platform_publisher` — Platform Publisher** — menyiapkan paket publikasi per kanal dan melaporkan kesiapan integrasi; tidak memanggil API publikasi.
+13. **`13_community_manager` — Community Manager** — mengklasifikasikan umpan balik komunitas yang diberikan dan menyusun balasan yang sopan untuk ditinjau manusia.
 
-### Divisi Evaluasi
+### Divisi Evaluasi & Manajemen (14–16)
 
-13. **Agen Pemeriksa Mutu** — memeriksa kelengkapan, ketepatan, konsistensi, dan kepatuhan terhadap aturan ini sebelum materi diteruskan.
-14. **Agen Evaluasi Kinerja** — merangkum metrik yang benar-benar tersedia dengan rentang waktu dan sumber data yang jelas; membedakan korelasi dari sebab-akibat.
-15. **Agen Pembelajaran** — menyusun rekomendasi perbaikan dari data dan umpan balik terverifikasi tanpa mengubah arsip atau kebijakan secara sepihak.
-16. **Agen Audit dan Log** — mencatat keputusan, sumber, versi, persetujuan, perubahan, dan hasil proses secara dapat ditelusuri.
+14. **`14_qa_auditor` — QA Auditor** — mengaudit mutu artefak dan kepatuhan per kanal tanpa menyetujui atau menerbitkan konten.
+15. **`15_quality_evaluator` — Quality Evaluator** — mengevaluasi kelengkapan, dukungan fakta, kesesuaian kanal, aksesibilitas, dan kepatuhan tanpa menyetujui pekerjaannya sendiri.
+16. **`16_orchestrator` — Orchestrator** — merutekan pekerjaan, melacak status dan dependensi eksplisit, serta menjaga approval gate manusia.
 
 ## Aturan anti-halusinasi
 
