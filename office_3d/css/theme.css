@@ -1034,3 +1034,77 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+dialog.panel {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+dialog.panel::backdrop {
+  background: rgb(3 7 14 / 78%);
+}
+
+dialog.panel form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+dialog.panel form label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+dialog.panel form select,
+dialog.panel form textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+dialog.panel form textarea {
+  min-height: 7rem;
+  margin-top: 0;
+  resize: vertical;
+}
+
+dialog.panel .view-controls {
+  flex-wrap: wrap;
+}
+
+#inspector-work-item {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+}
+
+#inspector-work-item dt {
+  color: var(--faint);
+}
+
+#inspector-work-item dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  dialog.panel {
+    width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    padding: 1rem;
+  }
+
+  #inspector-work-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  #inspector-work-item dd {
+    margin-bottom: 0.45rem;
+  }
+}
